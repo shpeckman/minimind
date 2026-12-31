@@ -18,9 +18,9 @@ Retargets MiniMind from Chinese chat to English, code, SemIf/Jev decisions and P
 - [ ] Teacher for SemIf/PAW data: local gemma-4-12b or MiniCPM5-2B, or the Claude API.
 - [X] Chinese: drop it entirely
 - [ ] Deleted `README.md` (uncommitted): restore it or commit the deletion and keep `README_en.md` as the only README.
-- [ ] Crystal port repo: name (e.g. `minimind-cr`) and location (`~/.ai/`).
+- [x] Crystal port repo: `~/.ai/minimind-cr`.
 - [ ] After the port: which side runs the main training runs (PyTorch scripts or the Crystal port).
-- [ ] Inference model in the port: share paw-cr's `PAW::Qwen3` or keep a separate `Torch::NN::Module` model.
+- [x] Inference model in the port: a separate, trainable `Torch::NN::Module` model.
 
 ## 1. English cleanup
 
@@ -45,17 +45,18 @@ Retargets MiniMind from Chinese chat to English, code, SemIf/Jev decisions and P
 
 Ports the current model and pipeline as it is, checked against PyTorch runs of this repository, so later stages can run on either side.
 
-- [ ] Shard on torch-cr, set up like mini-agi-cr: `shard.yml`, `packager.json`, specs, `spec/fixtures/*.py` writing `.npz`.
-- [ ] Config: `MiniMindConfig` read from `config.json` or the defaults, with every derived field (`head_dim`, `intermediate_size`, YaRN `rope_scaling`).
-- [ ] Model as `Torch::NN::Module`s:
-  - [ ] RMSNorm, rotary embedding with YaRN, attention with GQA, q/k RMSNorm and SDPA
-  - [ ] SiLU-gated MLP
-  - [ ] MoE: top-k router, `norm_topk_prob` and the straight-through top-1 weight, aux loss
-  - [ ] tied embedding and `lm_head`
-  - [ ] KV cache (`Torch::NN::KVCache`)
-- [ ] Weights: load the native `.pth` files and the transformers safetensors export; save both.
-- [ ] Tokenizer: `Torch::BPE` from `tokenizer.json`, plus a Crystal rendering of the chat template (system, user, assistant, `<think>`, tools, `<tool_call>`, `<tool_response>`), checked against `apply_chat_template` output.
-- [ ] Generation: temperature, top-k, top-p, repetition penalty, stop tokens, thinking on/off, streaming.
+- [x] Shard on torch-cr, set up like mini-agi-cr: `shard.yml`, specs, `spec/fixtures/*.py` writing `.npz`.
+- [ ] `packager.json` and a command-line tool.
+- [x] Config: `MiniMindConfig` read from `config.json` or the defaults, with every derived field (`head_dim`, `intermediate_size`, YaRN `rope_scaling`).
+- [x] Model as `Torch::NN::Module`s:
+  - [x] RMSNorm, rotary embedding with YaRN, attention with GQA, q/k RMSNorm and SDPA
+  - [x] SiLU-gated MLP
+  - [x] MoE: top-k router, `norm_topk_prob` and the straight-through top-1 weight, aux loss
+  - [x] tied embedding and `lm_head`
+  - [x] KV cache (`Torch::NN::KVCache`)
+- [x] Weights: load the native `.pth` files and the transformers safetensors export; save both.
+- [x] Tokenizer: `Torch::BPE` from `tokenizer.json`, plus a Crystal rendering of the chat template (system, user, assistant, `<think>`, tools, `<tool_call>`, `<tool_response>`), checked against `apply_chat_template` output.
+- [x] Generation: temperature, top-k, top-p, repetition penalty, stop tokens, thinking on/off, streaming.
 - [ ] Training:
   - [ ] JSONL readers for the pretrain and SFT formats, with the SFT loss mask on assistant turns only
   - [ ] AdamW, cosine schedule with warmup, gradient accumulation and clipping
@@ -63,11 +64,11 @@ Ports the current model and pipeline as it is, checked against PyTorch runs of t
   - [ ] checkpoints with resume
 - [ ] LoRA, selected by module name (shared with section 6).
 - [ ] Fixtures against PyTorch:
-  - [ ] logits of a fixed batch, dense and MoE
-  - [ ] cached and uncached decoding give the same tokens
+  - [x] logits of a fixed batch, dense and MoE
+  - [x] cached and uncached decoding give the same tokens
   - [ ] loss and gradients of one pretrain and one SFT step
   - [ ] LoRA forward and gradients
-  - [ ] tokenizer and chat template on fixed conversations
+  - [x] tokenizer and chat template on fixed conversations
 - [ ] Run the released `minimind-3` weights and compare greedy output with `eval_llm.py`.
 - [ ] Benchmark on the 4070: decode tokens/s and training step time against PyTorch.
 - [ ] Later in the port: distillation, DPO, GRPO/CISPO (with the section 7 fix), Muon from mini-agi-cr.
