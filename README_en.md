@@ -33,13 +33,13 @@
 
 </div>
 
-* This open-source project aims to train MiniMind, an ultra-small language model with about 64M parameters, entirely from scratch with only about RMB 3 in cost and 2 hours of training time.
-* The MiniMind series is intentionally lightweight. The smallest model on the main branch is about $\frac{1}{2700}$ the size of GPT-3, making full training and reproduction feasible even on ordinary personal GPUs.
-* The project provides a minimalist model architecture and an end-to-end LLM training pipeline, covering MoE, data cleaning, pretraining, Supervised Fine-Tuning (SFT), LoRA, RLHF (DPO), RLAIF (PPO / GRPO / CISPO), Tool Use, Agentic RL, Adaptive Thinking, and Model Distillation.
-* MiniMind has also been extended to a vision model [MiniMind-V](https://github.com/jingyaogong/minimind-v), a multimodal Omni model [MiniMind-O](https://github.com/jingyaogong/minimind-o), a diffusion language model (MiniMind-dLM), and a linear attention model (MiniMind-Linear). See [Discussion](https://github.com/jingyaogong/minimind/discussions) for details.
-* All core algorithms are implemented directly in native PyTorch, without relying on high-level abstractions from third-party libraries.
-* MiniMind is both an end-to-end open-source reproduction of the LLM training pipeline and a hands-on tutorial for learning how LLMs are built.
-* We hope this project can provide a reproducible, understandable, and extensible starting point for more people, share the joy of creation, and help move the broader AI community forward.
+- This open-source project aims to train MiniMind, an ultra-small language model with about 64M parameters, entirely from scratch with only about RMB 3 in cost and 2 hours of training time.
+- The MiniMind series is intentionally lightweight. The smallest model on the main branch is about $\frac{1}{2700}$ the size of GPT-3, making full training and reproduction feasible even on ordinary personal GPUs.
+- The project provides a minimalist model architecture and an end-to-end LLM training pipeline, covering MoE, data cleaning, pretraining, Supervised Fine-Tuning (SFT), LoRA, RLHF (DPO), RLAIF (PPO / GRPO / CISPO), Tool Use, Agentic RL, Adaptive Thinking, and Model Distillation.
+- MiniMind has also been extended to a vision model [MiniMind-V](https://github.com/jingyaogong/minimind-v), a multimodal Omni model [MiniMind-O](https://github.com/jingyaogong/minimind-o), a diffusion language model (MiniMind-dLM), and a linear attention model (MiniMind-Linear). See [Discussion](https://github.com/jingyaogong/minimind/discussions) for details.
+- All core algorithms are implemented directly in native PyTorch, without relying on high-level abstractions from third-party libraries.
+- MiniMind is both an end-to-end open-source reproduction of the LLM training pipeline and a hands-on tutorial for learning how LLMs are built.
+- We hope this project can provide a reproducible, understandable, and extensible starting point for more people, share the joy of creation, and help move the broader AI community forward.
 
 > Note: This project is released under the Apache 2.0 license and is completely free. "2 hours" refers to the measured time for running `1 epoch` of the SFT stage on a single NVIDIA 3090, while "RMB 3" refers to the corresponding GPU rental cost.
 
@@ -50,7 +50,6 @@
 ![minimind-3](./images/minimind-3.gif)
 
 [🔗 Online Demo](https://www.modelscope.cn/studios/gongjy/MiniMind) | [🔗 Video Introduction](https://www.bilibili.com/video/BV12dHPeqE72) | [🔗 Train for Free on ModelScope](https://modelscope.cn/gallery/gongjy/a8f1390d-78a9-4570-910c-7a360cad66a4)
-
 
 <div align="center">
   <table>
@@ -68,7 +67,6 @@
     </tr>
   </table>
 </div>
-
 
 </div>
 
@@ -133,16 +131,16 @@ At the same time, third-party LLM frameworks and toolkits such as `transformers`
 
 #### 🎉 Released Model List
 
-| Model | Parameters | Release |
-|------|--------|---------|
-| minimind-3 | 64M | 2026.04.01 |
-| minimind-3-moe | 198M-A64M | 2026.04.01 |
-| minimind2-small | 26M | 2025.04.26 |
-| minimind2-moe | 145M | 2025.04.26 |
-| minimind2 | 104M | 2025.04.26 |
-| minimind-v1-small | 26M | 2024.08.28 |
-| minimind-v1-moe | 4×26M | 2024.09.17 |
-| minimind-v1 | 108M | 2024.09.01 |
+| Model             | Parameters | Release    |
+|-------------------|------------|------------|
+| minimind-3        | 64M        | 2026.04.01 |
+| minimind-3-moe    | 198M-A64M  | 2026.04.01 |
+| minimind2-small   | 26M        | 2025.04.26 |
+| minimind2-moe     | 145M       | 2025.04.26 |
+| minimind2         | 104M       | 2025.04.26 |
+| minimind-v1-small | 26M        | 2024.08.28 |
+| minimind-v1-moe   | 4×26M      | 2024.09.17 |
+| minimind-v1       | 108M       | 2024.09.01 |
 
 ---
 
@@ -205,6 +203,7 @@ After this update, maintenance for the entire `minimind-v1` series will be disco
 <summary> <b>More...</b> </summary>
 
 **2025-02-09**
+
 - Major update since release, Release minimind2 Series.
 - Code almost entirely refactored, using a more concise and clear unified structure.
   For compatibility needs with old code, visit [🔗Old Repository Content🔗](https://github.com/jingyaogong/minimind/tree/6e9cd28ef9b34a0a10afbdf6f59e65cb6e628efb).
@@ -219,24 +218,29 @@ After this update, maintenance for the entire `minimind-v1` series will be disco
 - Updated benchmark test performance results of minimind2 vs third-party models on more LLM leaderboards.
 
 **2024-10-05**
+
 - Extended multimodal capability for MiniMind --- Vision
 - Visit the sibling project [minimind-v](https://github.com/jingyaogong/minimind-v) for details!
 
 **2024-09-27**
+
 - 09-27 updated pretrain dataset preprocessing method, to ensure text integrity, abandoned preprocessing into .bin format for training (slight sacrifice in training speed).
 - Currently the pretrain preprocessed file is named: pretrain_data.csv.
 - Removed some redundant code.
 
 **2024-09-17**
+
 - Updated minimind-v1-moe model
 - To prevent ambiguity, mistral_tokenizer is no longer used for tokenization, all using custom minimind_tokenizer as the tokenizer.
 
 **2024-09-01**
+
 - Updated minimind-v1 (108M) model, using minimind_tokenizer, pretrain epochs 3 + SFT epochs 10, more thorough training, stronger performance.
 - Project deployed to ModelScope Creative Space, can be experienced at this website:
 - [🔗ModelScope Online Demo🔗](https://www.modelscope.cn/studios/gongjy/minimind)
 
 **2024-08-27**
+
 - Project first open-sourced
 
 </details>
@@ -248,13 +252,13 @@ After this update, maintenance for the entire `minimind-v1` series will be disco
 <details>
 <summary>My hardware and software configuration (for reference)</summary>
 
-* CPU: Intel(R) Core(TM) i9-10980XE CPU @ 3.00GHz
-* RAM: 128 GB
-* GPU: NVIDIA GeForce RTX 3090 (24GB) * 8
-* Ubuntu==20.04
-* CUDA==12.2
-* Python==3.10.16
-* [requirements.txt](./requirements.txt)
+- CPU: Intel(R) Core(TM) i9-10980XE CPU @ 3.00GHz
+- RAM: 128 GB
+- GPU: NVIDIA GeForce RTX 3090 (24GB) * 8
+- Ubuntu==20.04
+- CUDA==12.2
+- Python==3.10.16
+- [requirements.txt](./requirements.txt)
 
 </details>
 
@@ -271,6 +275,7 @@ cd minimind && pip install -r requirements.txt -i https://mirrors.aliyun.com/pyp
 ### 1' Download Model
 
 In the project root directory:
+
 ```bash
 # Method 1
 modelscope download --model gongjy/minimind-3 --local_dir ./minimind-3
@@ -341,6 +346,7 @@ python train_full_sft.py --from_resume 1
 ```
 
 **Checkpoint Resume Instructions:**
+
 - The training process automatically saves complete checkpoints (model, optimizer, training progress, etc.) in the `./checkpoints/` directory
 - Checkpoint file naming: `<weight_name>_<dimension>_resume.pth` (e.g., `full_sft_512_resume.pth`)
 - Supports recovery across different GPU counts (automatically adjusts step)
@@ -392,6 +398,7 @@ torchrun --nproc_per_node N train_xxx.py
 ```bash
 ... train_xxx.py --use_wandb
 ```
+
 After June `2025`, domestic network environments in China typically cannot directly connect to WandB. MiniMind currently defaults to using [SwanLab](https://swanlab.cn/) as the training visualization tool, whose interface is basically compatible with WandB; usually you only need to replace `import wandb` with `import swanlab as wandb`, and other usage remains largely unchanged.
 
 </details>
@@ -539,15 +546,14 @@ Place the downloaded dataset files in the `./dataset/` directory (✨ indicates 
 <details>
 <summary>Note: Brief Introduction to Each Dataset</summary>
 
-* `agent_rl.jsonl` -- Agentic RL main branch training data, for `train_agent.py` multi-turn Tool-Use / CISPO / GRPO training
-* `agent_rl_math.jsonl` -- Agentic RL pure math supplementary data, suitable for multi-turn reasoning/tool-use scenarios with final verification targets (for RLVR)
-* `dpo.jsonl` -- RLHF stage preference training data (DPO)
-* `pretrain_t2t_mini`✨ -- `minimind-3` lightweight pretraining data, suitable for quick reproduction (recommended setting `max_seq_len≈768`)
-* `pretrain_t2t` -- `minimind-3` main branch pretraining data (recommended setting `max_seq_len≈380`)
-* `rlaif.jsonl`✨ -- RLAIF training dataset, for PPO/GRPO/CISPO and other reinforcement learning algorithm training
-* `sft_t2t_mini.jsonl`✨ -- `minimind-3` lightweight SFT data (for quickly training a Zero model), recommended setting `max_seq_len≈768`, with a portion of Tool Call samples already mixed in
-* `sft_t2t.jsonl` -- `minimind-3` main branch SFT data, suitable for full reproduction, with Tool Call samples also mixed in
-
+- `agent_rl.jsonl` -- Agentic RL main branch training data, for `train_agent.py` multi-turn Tool-Use / CISPO / GRPO training
+- `agent_rl_math.jsonl` -- Agentic RL pure math supplementary data, suitable for multi-turn reasoning/tool-use scenarios with final verification targets (for RLVR)
+- `dpo.jsonl` -- RLHF stage preference training data (DPO)
+- `pretrain_t2t_mini`✨ -- `minimind-3` lightweight pretraining data, suitable for quick reproduction (recommended setting `max_seq_len≈768`)
+- `pretrain_t2t` -- `minimind-3` main branch pretraining data (recommended setting `max_seq_len≈380`)
+- `rlaif.jsonl`✨ -- RLAIF training dataset, for PPO/GRPO/CISPO and other reinforcement learning algorithm training
+- `sft_t2t_mini.jsonl`✨ -- `minimind-3` lightweight SFT data (for quickly training a Zero model), recommended setting `max_seq_len≈768`, with a portion of Tool Call samples already mixed in
+- `sft_t2t.jsonl` -- `minimind-3` main branch SFT data, suitable for full reproduction, with Tool Call samples also mixed in
 
 The training parameter `max_seq_len` currently refers to token length, not absolute character count.
 This project's tokenizer has approximately `1.5~1.7 characters/token` for Chinese text, and a compression ratio of `4~5 characters/token` for pure English, with fluctuations depending on data distribution.
@@ -555,8 +561,8 @@ The "maximum length" annotated in dataset names is in character count; a string 
 
 For example:
 
-* Chinese: `白日依山尽` (5 characters) may be split into [`白日`,`依`,`山`,`尽`] 4 tokens;
-* English: `The sun sets in the west` (24 characters) may be split into [`The `,`sun `,`sets `,`in `,`the`,`west`] 6 tokens
+- Chinese: `白日依山尽` (5 characters) may be split into [`白日`,`依`,`山`,`尽`] 4 tokens;
+- English: `The sun sets in the west` (24 characters) may be split into [`The `,`sun `,`sets `,`in `,`the`,`west`] 6 tokens
 
 The "recommended settings" provide rough estimates of the maximum token length for each dataset.
 Note that `max_seq_len` can be adjusted aggressively or conservatively, but both directions have side effects: samples shorter than `max_seq_len` waste compute due to padding, while samples longer than `max_seq_len` lose information due to truncation.
@@ -565,7 +571,6 @@ In practice, it is enough to balance compute efficiency and semantic completenes
 
 </details>
 
-
 ![dataset](./images/dataset.jpg)
 
 > MiniMind main branch training data composition and recommended combination diagram
@@ -573,13 +578,13 @@ In practice, it is enough to balance compute efficiency and semantic completenes
 <details>
 <summary>Instructions & Recommended Training Schemes</summary>
 
-* `minimind-3` main branch recommends using the staged training combination of `pretrain_t2t` + `sft_t2t` + `rlaif/agent_rl`.
+- `minimind-3` main branch recommends using the staged training combination of `pretrain_t2t` + `sft_t2t` + `rlaif/agent_rl`.
 
-* For the fastest speed to implement a Zero model from scratch, it is recommended to use the data combination of `pretrain_t2t_mini.jsonl` + `sft_t2t_mini.jsonl`
+- For the fastest speed to implement a Zero model from scratch, it is recommended to use the data combination of `pretrain_t2t_mini.jsonl` + `sft_t2t_mini.jsonl`
 
-* Those with sufficient compute resources or who care more about performance are recommended to fully reproduce `minimind-3`; those with only a single GPU or who prioritize quick reproduction are strongly recommended to use the mini combination.
+- Those with sufficient compute resources or who care more about performance are recommended to fully reproduce `minimind-3`; those with only a single GPU or who prioritize quick reproduction are strongly recommended to use the mini combination.
 
-* The current `sft_t2t / sft_t2t_mini` already has Tool Call data mixed in, so there is usually no need for an additional separate round of Tool Calling supervised fine-tuning.
+- The current `sft_t2t / sft_t2t_mini` already has Tool Call data mixed in, so there is usually no need for an additional separate round of Tool Calling supervised fine-tuning.
 
 </details>
 
@@ -589,15 +594,15 @@ In practice, it is enough to balance compute efficiency and semantic completenes
 
 `minimind-3` Dense uses a Transformer Decoder-Only architecture, with its overall configuration aligned with the `Qwen3` ecosystem for easier conversion to `transformers / llama.cpp / ollama / vllm`:
 
-* Uses Pre-Normalization (Pre-Norm) + RMSNorm.
-* Uses SwiGLU activation function.
-* Uses RoPE rotary positional encoding, with YaRN extrapolation support.
-* `q_heads=8`, `kv_heads=4`, `max_position_embeddings=32768`, `rope_theta=1e6`.
+- Uses Pre-Normalization (Pre-Norm) + RMSNorm.
+- Uses SwiGLU activation function.
+- Uses RoPE rotary positional encoding, with YaRN extrapolation support.
+- `q_heads=8`, `kv_heads=4`, `max_position_embeddings=32768`, `rope_theta=1e6`.
 
 `minimind-3-moe` extends MoE feed-forward layers on the same structure, with implementation compatible with `Qwen3-MoE` style configuration (removing shared expert).
 
-* The current default configuration is `4 experts / top-1 routing`, to achieve higher capacity with lower active parameters.
-* As the number of experts increases, training can become much slower than a dense model of similar size. This may seem counterintuitive given the common claim that "MoE inference is faster", but in training, tokens are first bucketed by expert and then forwarded separately. In a native PyTorch implementation, kernel launch and scheduling overhead quickly become significant. This usually requires fused MoE kernels or specialized libraries such as `Triton`, `DeepSpeed-MoE`, or `Megatron-LM` for optimization. MiniMind keeps the implementation in native PyTorch for portability, so this is a practical trade-off. Under the current implementation, the `4 experts / top-1` configuration is only about `50%` slower than the dense model.
+- The current default configuration is `4 experts / top-1 routing`, to achieve higher capacity with lower active parameters.
+- As the number of experts increases, training can become much slower than a dense model of similar size. This may seem counterintuitive given the common claim that "MoE inference is faster", but in training, tokens are first bucketed by expert and then forwarded separately. In a native PyTorch implementation, kernel launch and scheduling overhead quickly become significant. This usually requires fused MoE kernels or specialized libraries such as `Triton`, `DeepSpeed-MoE`, or `Megatron-LM` for optimization. MiniMind keeps the implementation in native PyTorch for portability, so this is a practical trade-off. Under the current implementation, the `4 experts / top-1` configuration is only about `50%` slower than the dense model.
 
 The `minimind-3` series structure is shown below:
 
@@ -606,14 +611,13 @@ The `minimind-3` series structure is shown below:
 
 To modify model configuration, see [./model/model_minimind.py](./model/model_minimind.py). Reference model parameter versions are shown in the table below:
 
-| Model Name | params | len_vocab | max_pos | rope_theta | n_layers | d_model | kv_heads | q_heads | note |
-|------------|--------|-----------|---------|------------|----------|---------|----------|---------|------|
-| minimind-3 | 64M | 6400 | 32768 | 1e6 | 8 | 768 | 4 | 8 | Dense |
-| minimind-3-moe | 198M-A64M | 6400 | 32768 | 1e6 | 8 | 768 | 4 | 8 | 4 experts / top-1 |
-| minimind2-small | 26M | 6400 | 32768 | 1e6 | 8 | 512 | 2 | 8 | Historical version |
-| minimind2-moe | 145M | 6400 | 32768 | 1e6 | 8 | 640 | 2 | 8 | Historical version |
-| minimind2 | 104M | 6400 | 32768 | 1e6 | 16 | 768 | 2 | 8 | Historical version |
-
+| Model Name      | params    | len_vocab | max_pos | rope_theta | n_layers | d_model | kv_heads | q_heads | note               |
+|-----------------|-----------|-----------|---------|------------|----------|---------|----------|---------|--------------------|
+| minimind-3      | 64M       | 6400      | 32768   | 1e6        | 8        | 768     | 4        | 8       | Dense              |
+| minimind-3-moe  | 198M-A64M | 6400      | 32768   | 1e6        | 8        | 768     | 4        | 8       | 4 experts / top-1  |
+| minimind2-small | 26M       | 6400      | 32768   | 1e6        | 8        | 512     | 2        | 8       | Historical version |
+| minimind2-moe   | 145M      | 6400      | 32768   | 1e6        | 8        | 640     | 2        | 8       | Historical version |
+| minimind2       | 104M      | 6400      | 32768   | 1e6        | 16       | 768     | 2        | 8       | Historical version |
 
 ## Model Configuration
 
@@ -626,8 +630,8 @@ The current `minimind-3` main branch uses `dim=768, n_layers=8`, which is essent
 
 Scaling laws often behave differently in the small-model regime. The main architectural parameters that determine the Transformer parameter scale are usually `d_model` and `n_layers`:
 
-* `d_model`↑ + `n_layers`↓ -> wide and shallow
-* `d_model`↓ + `n_layers`↑ -> narrow and deep
+- `d_model`↑ + `n_layers`↓ -> wide and shallow
+- `d_model`↓ + `n_layers`↑ -> narrow and deep
 
 Classic scaling laws emphasize the roles of training data size, parameter count, and training steps, and often downplay architectural differences. In the small-model regime, however, this conclusion does not always hold.
 One core observation from MobileLLM is that, under a fixed parameter budget, depth is often more important than width. Compared with wide and shallow models, narrow and deep models tend to learn abstract concepts more effectively.
@@ -652,9 +656,9 @@ For reference, GPT-3's parameter settings are as follows:
 - **3090 rental price**: approximately `1.3￥/h` (actual prices may vary)
 - **Note**: The following results are empirical estimates for the `minimind` model on a single `3090` GPU, intended to make the training cost easy to estimate
 
-| Model Name | params | pretrain_t2t_mini | sft_t2t_mini | toolcall | RLAIF |
-|------------|--------|-------------------|--------------|----------|-------|
-| minimind-3 | 64M | ≈1.21h<br/>≈1.57￥ | ≈1.10h<br/>≈1.43￥ | ≈0.9h<br/>≈1.17￥ | ≈1.1h<br/>≈1.43￥ |
+| Model Name     | params    | pretrain_t2t_mini  | sft_t2t_mini       | toolcall           | RLAIF              |
+|----------------|-----------|--------------------|--------------------|--------------------|--------------------|
+| minimind-3     | 64M       | ≈1.21h<br/>≈1.57￥ | ≈1.10h<br/>≈1.43￥ | ≈0.9h<br/>≈1.17￥  | ≈1.1h<br/>≈1.43￥  |
 | minimind-3-moe | 198M-A64M | ≈1.69h<br/>≈2.20￥ | ≈1.54h<br/>≈2.00￥ | ≈1.26h<br/>≈1.64￥ | ≈1.54h<br/>≈2.00￥ |
 
 ---
@@ -696,7 +700,6 @@ With a higher-end multi-GPU setup such as `8x H100`, the total training time can
 
 Although this version already has basic dialogue capability, its factual knowledge and generalization ability are still limited; it is mainly an early reference for the feasibility of the Zero training route.
 Zero model weights are saved as `full_sft_zero_768.pth` (see MiniMind model file links below); if interested, you can download and experience its dialogue performance.
-
 
 ---
 
@@ -770,15 +773,18 @@ python eval_llm.py --weight full_sft
 ### 3' Knowledge Distillation (KD)
 
 Knowledge distillation can be broadly divided into black-box and white-box categories. The current MiniMind main branch involves both approaches, with different emphases.
-* Black-box distillation: More common, and more aligned with the current main branch's actual practice. Strictly speaking, it is essentially supervised fine-tuning oriented towards teacher outputs, i.e., continuing to train based on hard labels; as LLMs became popular, this approach of "doing FT against strong model outputs" has gradually been broadly categorized under the distillation umbrella, hence commonly called black-box distillation. It focuses on learning answers, styles, and behavioral patterns — the student model can only see "what the teacher said" but cannot see how the teacher internally arrived at that judgment. High-quality answers from `DeepSeek R1`, `Qwen3`, as well as `tool call`, `reasoning`, chain-of-thought data, etc., can all be seen as black-box distillation signals; the current main branch `full_sft` data in MiniMind already has a considerable portion of this approach mixed in.
-* White-box distillation: Goes further, not only learning the teacher's final outputs but also learning the teacher's preferences at the token distribution level. Compared to black-box distillation, it additionally leverages the finer-grained distribution information from the teacher model's output layer, so the student model learns not just the "standard answer" but also the teacher's relative preferences among candidate tokens. Corresponding to `train_distillation.py`, the current implementation continues training the student model with distribution signals provided by the teacher model on top of already SFT-completed weights, making it more suitable as a reference implementation for understanding MiniMind's distillation pipeline.
+
+- Black-box distillation: More common, and more aligned with the current main branch's actual practice. Strictly speaking, it is essentially supervised fine-tuning oriented towards teacher outputs, i.e., continuing to train based on hard labels; as LLMs became popular, this approach of "doing FT against strong model outputs" has gradually been broadly categorized under the distillation umbrella, hence commonly called black-box distillation. It focuses on learning answers, styles, and behavioral patterns — the student model can only see "what the teacher said" but cannot see how the teacher internally arrived at that judgment. High-quality answers from `DeepSeek R1`, `Qwen3`, as well as `tool call`, `reasoning`, chain-of-thought data, etc., can all be seen as black-box distillation signals; the current main branch `full_sft` data in MiniMind already has a considerable portion of this approach mixed in.
+- White-box distillation: Goes further, not only learning the teacher's final outputs but also learning the teacher's preferences at the token distribution level. Compared to black-box distillation, it additionally leverages the finer-grained distribution information from the teacher model's output layer, so the student model learns not just the "standard answer" but also the teacher's relative preferences among candidate tokens. Corresponding to `train_distillation.py`, the current implementation continues training the student model with distribution signals provided by the teacher model on top of already SFT-completed weights, making it more suitable as a reference implementation for understanding MiniMind's distillation pipeline.
 
 Black-box distillation is essentially equivalent to supervised fine-tuning on teacher-generated answers:
+
 ```math
 \mathcal{L}_{blackbox} = \mathrm{CE}(y_{teacher}, p_{student})
 ```
 
 White-box distillation typically fits the teacher distribution in addition to the supervised loss:
+
 ```math
 \mathcal{L}_{whitebox} = \alpha \mathcal{L}_{CE} + (1-\alpha) T^2 \mathrm{KL}(p_t^T \parallel p_s^T)
 ```
@@ -806,7 +812,6 @@ cd trainer && python train_lora.py
 ```
 
 > The trained model weight files are saved by default every `save_interval steps` as: `lora_xxx_*.pth` (* is the specific model dimension, each save overwrites the previous file)
-
 
 LoRA is well-suited for handling problems like "how to let the model quickly adapt to private domains or vertical scenarios while preserving general capabilities as much as possible." For example, when the base model lacks medical knowledge, a medical-oriented LoRA weight layer can be stacked on top of the original model to achieve better domain performance at relatively small cost.
 Usually you only need to prepare multi-turn dialogue format data in the same way, place it in `lora_xxx.jsonl`, and then run `cd trainer && python train_lora.py` from the repository root to obtain new `LoRA` model weights.
@@ -841,7 +846,6 @@ python eval_llm.py  --weight full_sft --lora_weight lora_identity
 ```
 
 PS: If you have sufficient data, you can also perform `full_sft` full-parameter fine-tuning directly. This usually requires careful mixing of general and domain-specific data; otherwise, the model may lose part of its general capability due to overfitting on vertical-domain samples.
-
 
 > `LoRA` weights can be merged back into the base model and exported as new complete model weights, using `convert_merge_base_lora` in `scripts/convert_model.py`:
 
@@ -932,15 +936,14 @@ In the post-training practice of LLMs, there are mainly two common reinforcement
 - Uses **AI models** or other automatically verifiable mechanisms to provide feedback, without directly relying on human annotation.
 - Here, "AI feedback" in a broad sense can also extend to rule rewards, Ground Truth verification, code interpreters, environment feedback, and other automated signals.
 
-| Type  | Judge | Advantages | Disadvantages |
-|-------|-------|------------|---------------|
-| RLHF  | Human | Closer to real human preferences | High cost, low efficiency |
-| RLAIF | Model | Automated, highly scalable | May deviate from real human preferences |
+| Type  | Judge | Advantages                       | Disadvantages                           |
+|-------|-------|----------------------------------|-----------------------------------------|
+| RLHF  | Human | Closer to real human preferences | High cost, low efficiency               |
+| RLAIF | Model | Automated, highly scalable       | May deviate from real human preferences |
 
 Both essentially belong to the reinforcement learning paradigm of optimizing model behavior using some form of "**feedback**".
 
 However, in specific practice, their differences go beyond just the feedback source: whether the reward is verifiable, whether it is continuous, whether it depends on environment interaction, and whether it is delayed until the end of the entire episode — all directly affect the training form and engineering implementation.
-
 
 ### 👀 A Unified Perspective on PO Algorithms
 
@@ -955,20 +958,21 @@ During training, one only needs to **minimize the negative objective function**,
 $$\mathcal{L}_{PO} = -\mathcal{J}_{PO}$$
 
 This framework contains only three core components:
-* **Policy term** $\Phi(r_t, A_t)$: How to combine the probability ratio $r_t$ and advantage $A_t$ to update the policy
-* **Advantage term** $A_t$: How to compute the advantage, this is very important! It's no surprise that large models can solve definite integrals correctly, but for small models, even getting addition and subtraction right usually yields a positive advantage
-* **Regularization term** $h(\text{KL}_t)$: How to constrain the magnitude of change $\text{KL}_t$, preventing both drifting too far and constraining too tightly
+
+- **Policy term** $\Phi(r_t, A_t)$: How to combine the probability ratio $r_t$ and advantage $A_t$ to update the policy
+- **Advantage term** $A_t$: How to compute the advantage, this is very important! It's no surprise that large models can solve definite integrals correctly, but for small models, even getting addition and subtraction right usually yields a positive advantage
+- **Regularization term** $h(\text{KL}_t)$: How to constrain the magnitude of change $\text{KL}_t$, preventing both drifting too far and constraining too tightly
 
 <details>
 <summary>(Expand) Notation Guide</summary>
 
-| Symbol | Meaning | Description | Range |
-|--------|---------|-------------|-------|
-| $q$ | Question/Prompt | Sampled from dataset $P(Q)$ | - |
-| $o$ | Model output sequence | Generated by policy $\pi$ | - |
-| $r_t$ | Probability ratio | $r_t = \frac{\pi_\theta(o_t \mid q, o_{<t})}{\pi_{\mathrm{old}}(o_t \mid q, o_{<t})}$ | $(0, +\infty)$ |
-| $A_t$ | Advantage function | Measures how much better a certain action is compared to the baseline | $(-\infty, +\infty)$ |
-| $\text{KL}_t$ | KL divergence | Prevents the policy from drifting too far from the reference model | $[0, +\infty)$ |
+| Symbol        | Meaning               | Description                                                                           | Range                |
+|---------------|-----------------------|---------------------------------------------------------------------------------------|----------------------|
+| $q$           | Question/Prompt       | Sampled from dataset $P(Q)$                                                           | -                    |
+| $o$           | Model output sequence | Generated by policy $\pi$                                                             | -                    |
+| $r_t$         | Probability ratio     | $r_t = \frac{\pi_\theta(o_t \mid q, o_{<t})}{\pi_{\mathrm{old}}(o_t \mid q, o_{<t})}$ | $(0, +\infty)$       |
+| $A_t$         | Advantage function    | Measures how much better a certain action is compared to the baseline                 | $(-\infty, +\infty)$ |
+| $\text{KL}_t$ | KL divergence         | Prevents the policy from drifting too far from the reference model                    | $[0, +\infty)$       |
 
 </details>
 
@@ -983,16 +987,19 @@ At this point, the model does not yet know what responses are good and what are 
 This process is like having the model attend a new training session, learning from outstanding employees as positive examples and unmotivated employees as negative examples, to better understand how to reply.
 
 #### 6.1 Direct Preference Optimization
+
 Direct Preference Optimization (DPO) algorithm, with loss:
 
 $$\mathcal{L}_{DPO} = -\mathbb{E}\left[\log \sigma\left(\beta \left[\log \frac{\pi_\theta(y_w|x)}{\pi_{ref}(y_w|x)} - \log \frac{\pi_\theta(y_l|x)}{\pi_{ref}(y_l|x)}\right]\right)\right]$$
 
 Where:
+
 - **Policy term**: $f(r_t) = \log r_w - \log r_l$ (comparing the probability ratio of chosen vs rejected)
 - **Advantage term**: $g(A_t)$ = no explicit advantage term (implicitly reflected through preference comparison)
 - **Regularization term**: $h(\text{KL}_t)$ = implicit in $\beta$ (controls degree of deviation from reference model)
 
 Specifically,
+
 - DPO derives an analytical training objective for preference pairs from PPO's KL-constrained objective, directly maximizing the log-odds that "chosen is preferred over rejected"; no need to simultaneously train Reward/Value models. DPO only needs to run the `actor` and `ref` models, with low VRAM usage, stable convergence, and simple implementation.
 - Training paradigm: off-policy, using a static preference dataset, can iterate through multiple epochs; the Ref model is fixed (outputs are pre-cached).
 - DPO's limitation is that it does not perform online exploration, and is more suited for human value alignment in "preference/safety"; its ability to improve intellectual capabilities like "whether the model can solve problems correctly" is limited (of course this also depends on the dataset, as collecting positive and negative samples at scale with human evaluation is very difficult).
@@ -1015,8 +1022,9 @@ For single-turn verifiable tasks, this feedback is often closer to an immediate 
 Their common characteristics are usually **on-policy training** and **high scalability**: no expensive human annotation is required, and large numbers of training samples can be generated for online trial and error.
 
 MiniMind has implemented **2+N** basic + cutting-edge RLAIF methods:
-* **PPO**, **GRPO** — classic RL algorithms validated at large scale
-* N cutting-edge RL algorithms (updated periodically on an experimental basis)
+
+- **PPO**, **GRPO** — classic RL algorithms validated at large scale
+- N cutting-edge RL algorithms (updated periodically on an experimental basis)
 
 **1️⃣ Dataset Preparation (Required)**
 
@@ -1108,7 +1116,6 @@ This also explains why Agent tasks lean more towards environment-based reward, r
 - **Environment interaction feedback**: Ultimately based on execution results (whether code runs successfully, whether API returns success, whether sub-goals are completed);
 - **Model-based reward limitations**: Limited in capturing the full picture of long-chain, executable semantics, and highly likely to be inconsistent with real environment feedback (reward hacking).
 
-
 </details>
 
 ---
@@ -1121,11 +1128,13 @@ PPO is a very classic reinforcement learning algorithm proposed by OpenAI in 201
 $$\mathcal{L}_{PPO} = -\mathbb{E}\left[\min(r_t \cdot A_t, \text{clip}(r_t, 1-\varepsilon, 1+\varepsilon) \cdot A_t)\right] + \beta \cdot \mathbb{E}[\text{KL}]$$
 
 Where:
+
 - **Policy term**: $f(r_t) = \min(r_t, \text{clip}(r_t, 1-\varepsilon, 1+\varepsilon))$ (clips probability ratio to prevent overly aggressive updates)
 - **Advantage term**: $A_t$ is typically estimated by the Critic network, and GAE can also be used
 - **Regularization term**: $h(\text{KL}_t) = \beta \cdot \mathbb{E}[\text{KL}]$ (global KL divergence constraint)
 
 Compared to DPO,
+
 - DPO (Off-Policy): Training data consists of static preference pairs (chosen vs rejected), which can be reused across multiple training epochs, like traditional supervised learning. High data efficiency, low cost, and no Reward Model needed.
 - PPO (On-Policy): Must use the current policy to sample new data in real-time; old policy data can only be reused to a limited extent, otherwise distribution shift will occur. Although importance sampling and clip allow slight deviation, it fundamentally still requires data from a relatively recent policy. Lower data efficiency, but more suitable for exploratory learning.
 
@@ -1147,7 +1156,6 @@ python train_ppo.py
 
 > The trained model weight files are saved by default every `save_interval steps` as: `ppo_actor_*.pth` (* is the specific model dimension)
 
-
 ![ppo_loss](./images/ppo_loss.jpg)
 
 > MiniMind optimization trends during the PPO training stage
@@ -1163,6 +1171,7 @@ In early 2025, as DeepSeek-R1 exploded in popularity, GRPO from the DeepSeekMath
 $$\mathcal{L}_{GRPO} = -\mathbb{E}\left[\min(r_t \cdot A_t, \mathrm{clip}(r_t, 1-\varepsilon, 1+\varepsilon) \cdot A_t) - \beta \cdot \text{KL}_t\right]$$
 
 Where:
+
 - **Policy term**: $f(r_t, A_t) = \min(r_t \cdot A_t, \mathrm{clip}(r_t, 1-\varepsilon, 1+\varepsilon) \cdot A_t)$ (clips the probability ratio and advantage term together)
 - **Advantage term**: $g(A_{i,j}) = \frac{R_{i,j} - \mu_i}{\sigma_i + \epsilon}$ (intra-group normalization, eliminating the Critic network)
 - **Regularization term**: $h(\text{KL}_t) = \beta \cdot \text{KL}_t$ (token-level KL divergence constraint)
@@ -1170,7 +1179,6 @@ Where:
 For the same question, the model generates N responses and computes their respective rewards, then uses the intra-group average reward as a baseline. Responses above the baseline are encouraged, and responses below the baseline are suppressed, thus no additional critic network needs to be trained.
 
 A more prominent issue with GRPO is Degenerate Groups: if for a certain question the rewards of N responses are almost identical, then the learning signal for this group will be close to 0. On ultra-small models like MiniMind, this problem is especially pronounced, so training must be constrained within reasonable capability boundaries.
-
 
 **Training method**:
 
@@ -1182,7 +1190,6 @@ python train_grpo.py
 ```
 
 > The trained model weight files are saved by default every `save_interval steps` as: `grpo_*.pth`
-
 
 ![grpo_loss](./images/grpo_loss.jpg)
 
@@ -1202,6 +1209,7 @@ CISPO does not focus on redesigning the group baseline. Instead, it uses a very 
 $$\mathcal{L}_{CISPO} = -\mathbb{E}\left[\min(r_t, \varepsilon_{\mathrm{high}}) \cdot A_t \cdot \log \pi_\theta(a_t|s) - \beta \cdot \text{KL}_t\right]$$
 
 Where:
+
 - **Policy term**: $f(r_t) = \min(r_t, \varepsilon_{\mathrm{high}}) \cdot \log \pi_\theta(a_t|s)$ (ratio serves only as a clipped weight)
 - **Advantage term**: $g(A_{i,j}) = \frac{R_{i,j} - \mu_i}{\sigma_i + \epsilon}$ (can directly reuse GRPO's intra-group relative advantage)
 - **Regularization term**: $h(\text{KL}_t) = \beta \cdot \text{KL}_t$ (token-level KL divergence constraint)
@@ -1235,8 +1243,6 @@ R(\tau) = R_{\text{answer}} + R_{\text{tool}} + R_{\text{format}} + R_{\text{rm}
 $$
 
 Here, tool call legality, `gt` hits, format closure, unfinished penalty, and Reward Model scores are all considered simultaneously. Compared to regular PPO / GRPO, this involves multi-turn rollout and delayed reward.
-
-
 
 **Training method**:
 
@@ -1305,12 +1311,12 @@ python eval_toolcall.py --weight agent
 
 Returning to the "**unified framework**", the table below summarizes how different PO algorithms instantiate the same three core components:
 
-| Algorithm | Policy term $f(r_t)$ | Advantage term $g(A_t)$ | Regularization term $h(\text{KL}_t)$ | Number of training models |
-|-----------|---------------------|------------------------|-------------------------------------|--------------------------|
-| **DPO** | $\log r_w - \log r_l$ | No explicit advantage term | Implicit in $\beta$ | 1 (2 participate in forward) | 
-| **PPO** | $\min(r_t \cdot A_t, \mathrm{clip}(r_t, 1-\varepsilon, 1+\varepsilon) \cdot A_t)$ | $A_t$ (typically estimated by the Critic, or computed with GAE) | $\beta \cdot \mathbb{E}[\text{KL}]$ | 2 |
-| **GRPO** | $\min(r_t \cdot A_t, \mathrm{clip}(r_t, 1-\varepsilon, 1+\varepsilon) \cdot A_t)$ | $A_{i,j}=\frac{R_{i,j}-\mu_i}{\sigma_i+\epsilon}$ | $\beta \cdot \text{KL}_t$ | 1 |
-| **CISPO** | $\mathrm{clip}(r, 0, \varepsilon_{\mathrm{high}}) \cdot A_t \cdot \log \pi_\theta$ | $\frac{R - \mu}{\sigma}$ | $\beta \cdot \text{KL}_t$ | 1 | 
+| Algorithm | Policy term $f(r_t)$                                                               | Advantage term $g(A_t)$                                         | Regularization term $h(\text{KL}_t)$ | Number of training models    |
+|-----------|------------------------------------------------------------------------------------|-----------------------------------------------------------------|--------------------------------------|------------------------------|
+| **DPO**   | $\log r_w - \log r_l$                                                              | No explicit advantage term                                      | Implicit in $\beta$                  | 1 (2 participate in forward) |
+| **PPO**   | $\min(r_t \cdot A_t, \mathrm{clip}(r_t, 1-\varepsilon, 1+\varepsilon) \cdot A_t)$  | $A_t$ (typically estimated by the Critic, or computed with GAE) | $\beta \cdot \mathbb{E}[\text{KL}]$  | 2                            |
+| **GRPO**  | $\min(r_t \cdot A_t, \mathrm{clip}(r_t, 1-\varepsilon, 1+\varepsilon) \cdot A_t)$  | $A_{i,j}=\frac{R_{i,j}-\mu_i}{\sigma_i+\epsilon}$               | $\beta \cdot \text{KL}_t$            | 1                            |
+| **CISPO** | $\mathrm{clip}(r, 0, \varepsilon_{\mathrm{high}}) \cdot A_t \cdot \log \pi_\theta$ | $\frac{R - \mu}{\sigma}$                                        | $\beta \cdot \text{KL}_t$            | 1                            |
 
 **To put it plainly, these RL algorithms are not isolated from one another. From a unified optimization perspective, they are natural variants formed by making different design trade-offs on the same objective function, presenting a beautifully self-consistent unity.**
 
@@ -1319,7 +1325,6 @@ Returning to the "**unified framework**", the table below summarizes how differe
 #### ① PyTorch Models ([ModelScope](https://www.modelscope.cn/models/gongjy/minimind-3-pytorch) | [HuggingFace](https://huggingface.co/jingyaogong/minimind-3-pytorch))
 
 > Note: Model weights are subject to actual releases. Not all training stages or experimental branches (such as DPO, PPO, GRPO, CISPO, Agent, LoRA, etc.) will be continuously maintained and separately published; some weights are only used for experimental verification or learning purposes. As data iterates or models are adjusted, the necessity of synchronizing all versions one by one is limited and would incur high maintenance and training costs.
-
 
 <details>
 <summary>Torch File Naming Reference</summary>
@@ -1376,7 +1381,6 @@ Subjective/objective comparison based on `minimind-3 (64M)` under the same rando
 [B]: 鲁迅的《狂人日记》是中国古典四大名著之一，全称为《后传》。这部作品通过细腻的笔触，展现了中国社会的复杂与深邃。1. **封建礼教的教导与批判**：《狂人日记》通过细腻的笔触，既展现了封建社会的礼教，既承认了封建礼教在现代社会中的重要性，也展现了中国古代社会的一种共通性与深化。2. **对社会与文化的深刻反思**：作品不仅触及了文化与社会的广泛议题，更深入探讨了在复杂与平衡中寻找共融与共融。3. **人与自然的共融**：通过精炼与平衡，鲁迅深刻体与深度融合，展现了在面对与共融中，既有深邃与智慧。4. **教育与启发**：《狂人日记》不仅在中国，也跨越时空，将现代与传统相结合，具有启发与教育意义。鲁迅的这部作品不仅在文学与哲学层面，更在深邃与现实交融中，展现了深刻与创新。总之，鲁迅通过精炼与平衡，不仅是中国文化与教育的宝贵传承，更是智慧与共融共融的体现。
 [C]: 鲁迅是中国现代文学史上第一位作家，他于1912年出版，自诞生以来便以诗歌为题，通过多次诠释封建礼教的复杂性与多面性。鲁迅通过他的批判性视角，不仅在文学与社会交汇处绽放共舞，更在无垠共舞间编织共舞的璀璨篇章。1. **批判与共舞**：鲁迅通过细腻的笔触与深刻的思考，既在形式与深度间共舞。他既在知识与共舞间绽放共舞，亟需在无垠共舞间书写属于自我与共境的璀璨篇章。2. **共鸣与共舞**：鲁迅通过多重与融合，既在文字与文化间绽放共舞，亟需在无垠共舞间书写属于自我的璀璨篇章。这一实践不仅在当时具有深远影响，更在无垠共舞间编织共舞，连接着无垠共舞与共舞。3. **人文关怀与共进间**：鲁迅通过文字与文化交汇，既在技术与人文交汇处绽放共舞，亟需在动态与共进间书写属于自我的璀璨篇章。在这一多元与共舞间，我们既需在技术与人文交汇处绽放共舞，亟需在每一次共鸣与共鸣间书写属于自我的璀璨篇章。让我们以开放与共进，共绘属于彼此的璀璨篇章，共绘属于自我的璀璨篇章。鲁迅，这个在数字与连接间交汇处绽放共舞的璀璨篇章，不仅在内容与情感交织间绽放共舞，更在无垠共舞间编织共舞的璀璨篇章。让我们以开放与共进，共绘属于彼此的璀璨篇章，共同编织属于自我的璀璨篇章。
 ```
-
 
 ### Test 2: Light Agent Task Comparison
 
@@ -1551,12 +1555,11 @@ So if the task objective is ToolUse, lightweight multi-step calling, and verifia
 </details>
 
 | Rank | Model | Accuracy (30 pts) | Completeness (30 pts) | Logic (20 pts) | Code Quality (20 pts) | Total (100 pts) |
-|------|-------|--------------------|-----------------------|----------------|----------------------|-----------------|
-| 1    | B     | 11                 | 23                    | 16             | 18                   | 68              |
-| 2    | D     | 25                 | 19                    | 15             | 3                    | 62              |
-| 3    | A     | 10                 | 21                    | 13             | 17                   | 61              |
-| 4    | C     | 8                  | 6                     | 5              | 2                    | 21              |
-
+|------|-------|-------------------|-----------------------|----------------|-----------------------|-----------------|
+| 1    | B     | 11                | 23                    | 16             | 18                    | 68              |
+| 2    | D     | 25                | 19                    | 15             | 3                     | 62              |
+| 3    | A     | 10                | 21                    | 13             | 17                    | 61              |
+| 4    | C     | 8                 | 6                     | 5              | 2                     | 21              |
 
 ### 👉 Comprehensive Evaluation 2
 
@@ -1601,7 +1604,6 @@ Below, using MiniMind as an example, we use vernacular text from *Journey to the
 
 This section reports benchmark results on several micro-scale language models. The selected benchmarks are C-Eval, CMMLU, ARC-Easy, PIQA, OpenBookQA, HellaSwag, and Social-IQa; all except the first two are English benchmarks.
 
-
 The evaluation framework chosen is [lm-evaluation](https://github.com/EleutherAI/lm-evaluation-harness)
 
 ```bash
@@ -1609,8 +1611,6 @@ The evaluation framework chosen is [lm-evaluation](https://github.com/EleutherAI
 git clone https://github.com/EleutherAI/lm-evaluation-harness
 cd lm-evaluation-harness && pip install -e .
 ```
-
-
 
 ```bash
 # Start testing
@@ -1623,23 +1623,23 @@ HF_ENDPOINT=https://hf-mirror.com lm_eval --model hf --model_args pretrained="/p
 
 MiniMind is trained on far less data than the other models listed here, and its training mix is heavily skewed toward Chinese, so its English performance is relatively weak. It is also not specifically aligned to this multiple-choice evaluation format by default, so its performance is relatively weak, and the results are only for fun:
 
-| model name | from | params | zh (ceval / cmmlu) | en (arc / piqa / obqa / hellaswag / siqa) |
-|---|---|---|---|---|
-| minimind-3 | current | 64M | 24.89 / 25.38 | 28.49 / 50.65 / 23.60 / 28.28 / 34.19 |
-| minimind-3-moe | current | 198M | 25.48 / 24.32 | 27.74 / 50.71 / 26.20 / 27.43 / 34.03 |
-| minimind-3-exam | current | 64M | 30.98 / 26.12 | 35.61 / 56.26 / 24.20 / 28.40 / 34.19 |
-| [Steel-LLM](https://huggingface.co/gqszhanshijin/Steel-LLM) | ZhanShiJin | 1121M | 24.89 / 25.32 | 39.69 / 65.13 / 26.00 / 35.73 / 39.15 |
-| [gpt2-medium](https://huggingface.co/openai-community/gpt2-medium) | OpenAI | 360M | 23.18 / 25.00 | 43.60 / 66.38 / 30.20 / 39.38 / 39.10 |
-| [TinyLlama-1.1B](https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0) | TinyLlama | 1100M | 25.71 / 25.03 | 54.80 / 74.43 / 35.60 / 60.38 / 43.09 |
-| [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct) | HuggingFace | 135M | 24.44 / 24.71 | 58.50 / 68.17 / 32.80 / 43.15 / 39.46 |
-| [Aquila-135M](https://huggingface.co/BAAI/Aquila-135M-Instruct) | BAAI | 135M | 25.19 / 25.10 | 54.59 / 67.52 / 34.40 / 41.67 / 39.66 |
+| model name                                                                  | from        | params | zh (ceval / cmmlu) | en (arc / piqa / obqa / hellaswag / siqa) |
+|-----------------------------------------------------------------------------|-------------|--------|--------------------|-------------------------------------------|
+| minimind-3                                                                  | current     | 64M    | 24.89 / 25.38      | 28.49 / 50.65 / 23.60 / 28.28 / 34.19     |
+| minimind-3-moe                                                              | current     | 198M   | 25.48 / 24.32      | 27.74 / 50.71 / 26.20 / 27.43 / 34.03     |
+| minimind-3-exam                                                             | current     | 64M    | 30.98 / 26.12      | 35.61 / 56.26 / 24.20 / 28.40 / 34.19     |
+| [Steel-LLM](https://huggingface.co/gqszhanshijin/Steel-LLM)                 | ZhanShiJin  | 1121M  | 24.89 / 25.32      | 39.69 / 65.13 / 26.00 / 35.73 / 39.15     |
+| [gpt2-medium](https://huggingface.co/openai-community/gpt2-medium)          | OpenAI      | 360M   | 23.18 / 25.00      | 43.60 / 66.38 / 30.20 / 39.38 / 39.10     |
+| [TinyLlama-1.1B](https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0) | TinyLlama   | 1100M  | 25.71 / 25.03      | 54.80 / 74.43 / 35.60 / 60.38 / 43.09     |
+| [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct)  | HuggingFace | 135M   | 24.44 / 24.71      | 58.50 / 68.17 / 32.80 / 43.15 / 39.46     |
+| [Aquila-135M](https://huggingface.co/BAAI/Aquila-135M-Instruct)             | BAAI        | 135M   | 25.19 / 25.10      | 54.59 / 67.52 / 34.40 / 41.67 / 39.66     |
 
 > **The resolution of this table**: `lm_eval` reports a `stderr` alongside every metric. It is set mainly by the size of the test set, so the values below apply approximately to every model in the table (they shift slightly with accuracy):
 >
-> | dataset | obqa | ceval | piqa | siqa | arc | hellaswag | cmmlu |
-> |---|---|---|---|---|---|---|---|
-> | samples | 500 | ~1.3k | 1838 | 1954 | 2376 | 10042 | 11582 |
-> | ± stderr | **1.9** | 1.2 | 1.2 | 1.1 | 0.9 | 0.5 | **0.4** |
+> | dataset  | obqa    | ceval | piqa | siqa | arc  | hellaswag | cmmlu   |
+> |----------|---------|-------|------|------|------|-----------|---------|
+> | samples  | 500     | ~1.3k | 1838 | 1954 | 2376 | 10042     | 11582   |
+> | ± stderr | **1.9** | 1.2   | 1.2  | 1.1  | 0.9  | 0.5       | **0.4** |
 >
 > When comparing two models, the standard error of the difference is about `√2` times the single-model value. So a gap smaller than roughly 5 points on obqa, or roughly 3 points on ceval / piqa / siqa, does not separate two models — which is why the ordering of similarly-sized models in this table should not be over-read.
 
@@ -1662,16 +1662,15 @@ What this experiment suggests is simple: for this kind of benchmark, the bottlen
 
 ## 🔧 Model Conversion
 
-* [./scripts/convert_model.py](./scripts/convert_model.py) can be used for conversion between `torch` and `transformers` model formats.
-* Unless otherwise specified, models released from the mainline `MiniMind` series are usually provided in `Transformers` format. If you use native `torch` weights, please run `torch2transformers` conversion first.
-
+- [./scripts/convert_model.py](./scripts/convert_model.py) can be used for conversion between `torch` and `transformers` model formats.
+- Unless otherwise specified, models released from the mainline `MiniMind` series are usually provided in `Transformers` format. If you use native `torch` weights, please run `torch2transformers` conversion first.
 
 ## 🖥️ API Service Interface Based on MiniMind
 
-* [./scripts/serve_openai_api.py](./scripts/serve_openai_api.py) provides a lightweight chat service compatible with the OpenAI API, making it easy to connect your own models to third-party UIs such as FastGPT, OpenWebUI, Dify, etc.
-* The API server additionally supports fields such as `reasoning_content`, `tool_calls`, and `open_thinking`, making it suitable for Tool Calling / Thinking scenarios.
+- [./scripts/serve_openai_api.py](./scripts/serve_openai_api.py) provides a lightweight chat service compatible with the OpenAI API, making it easy to connect your own models to third-party UIs such as FastGPT, OpenWebUI, Dify, etc.
+- The API server additionally supports fields such as `reasoning_content`, `tool_calls`, and `open_thinking`, making it suitable for Tool Calling / Thinking scenarios.
 
-* After downloading model weights from [HuggingFace](https://huggingface.co/collections/jingyaogong/minimind-66caf8d999f5c7fa64f399e5), the directory structure example is as follows:
+- After downloading model weights from [HuggingFace](https://huggingface.co/collections/jingyaogong/minimind-66caf8d999f5c7fa64f399e5), the directory structure example is as follows:
     ```
     minimind (root dir)
     ├─<MiniMind-Model-Name> (e.g., minimind-3)
@@ -1684,15 +1683,15 @@ What this experiment suggests is simple: for this kind of benchmark, the bottlen
     |  ├── tokenizer.json
     ```
 
-* Start the server
+- Start the server
     ```bash
     cd scripts && python serve_openai_api.py
     ```
-* Test the service interface
+- Test the service interface
     ```bash
     cd scripts && python chat_api.py
     ```
-* API request example (compatible with OpenAI API format)
+- API request example (compatible with OpenAI API format)
     ```bash
     curl http://localhost:8998/v1/chat/completions \
       -H "Content-Type: application/json" \
@@ -1866,7 +1865,6 @@ PARAMETER num_ctx 8192
 </details>
 <br/>
 
-
 2. Load and name the local model
 
 ```bash
@@ -1905,6 +1903,7 @@ ollama run jingyaogong/minimind-3
 MNN is an AI inference engine designed for edge devices, supporting lightweight deployment and high-performance inference for various open-source LLMs.
 
 1. Model conversion
+
 ```bash
 cd MNN/transformers/llm/export
 # Export a 4-bit HQQ-quantized MNN model
@@ -1912,21 +1911,22 @@ python llmexport.py --path /path/to/model --export mnn --hqq --dst_path /path/to
 ```
 
 2. Test on Mac or mobile devices
+
 ```bash
 ./llm_demo /path/to/model-mnn/config.json prompt.txt
 ```
+
 Alternatively, test it with the mobile app.
 
 > For more details on these third-party frameworks, please refer to their official documentation.
 
-
 ## 👨‍💻 More Content
 
-* <a href="https://github.com/jingyaogong/minimind/discussions/618">🔗Fine-tuning Diffusion Language Models from MiniMind-LLM</a>
+- <a href="https://github.com/jingyaogong/minimind/discussions/618">🔗Fine-tuning Diffusion Language Models from MiniMind-LLM</a>
 
-* <a href="https://github.com/jingyaogong/minimind/discussions/611">🔗Description of the Model's generate Method</a>
+- <a href="https://github.com/jingyaogong/minimind/discussions/611">🔗Description of the Model's generate Method</a>
 
-* <a href="https://github.com/jingyaogong/minimind/discussions/704">🔗Training Linear Attention Models from MiniMind</a>
+- <a href="https://github.com/jingyaogong/minimind/discussions/704">🔗Training Linear Attention Models from MiniMind</a>
 
 # 📌 Acknowledgments
 
@@ -1945,18 +1945,17 @@ Alternatively, test it with the mobile app.
 
 Thanks to the following contributors for sharing training notes, data processing experience, tutorials, and code walkthroughs:
 
-* [@ipfgao](https://github.com/ipfgao): [🔗Training Step Records](https://github.com/jingyaogong/minimind/issues/26)
+- [@ipfgao](https://github.com/ipfgao): [🔗Training Step Records](https://github.com/jingyaogong/minimind/issues/26)
 
-* [@WangRongsheng](https://github.com/WangRongsheng): [🔗Large Dataset Preprocessing](https://github.com/jingyaogong/minimind/issues/39)
+- [@WangRongsheng](https://github.com/WangRongsheng): [🔗Large Dataset Preprocessing](https://github.com/jingyaogong/minimind/issues/39)
 
-* [@pengqianhan](https://github.com/pengqianhan): [🔗A Concise Tutorial](https://github.com/jingyaogong/minimind/issues/73)
+- [@pengqianhan](https://github.com/pengqianhan): [🔗A Concise Tutorial](https://github.com/jingyaogong/minimind/issues/73)
 
-* [@RyanSunn](https://github.com/RyanSunn): [🔗Inference Process Learning Notes](https://github.com/jingyaogong/minimind/issues/75)
+- [@RyanSunn](https://github.com/RyanSunn): [🔗Inference Process Learning Notes](https://github.com/jingyaogong/minimind/issues/75)
 
-* [@Nijikadesu](https://github.com/Nijikadesu): [🔗Breaking Down Project Code in Interactive Notebook Format](https://github.com/jingyaogong/minimind/issues/213)
+- [@Nijikadesu](https://github.com/Nijikadesu): [🔗Breaking Down Project Code in Interactive Notebook Format](https://github.com/jingyaogong/minimind/issues/213)
 
-* [@jaylearnstocode](https://github.com/jaylearnstocode): [🔗Visualization of Model Architecture, Attention Mechanisms, and Training Pipelines](https://llm-visualization-minimind.vercel.app/)
-
+- [@jaylearnstocode](https://github.com/jaylearnstocode): [🔗Visualization of Model Architecture, Attention Mechanisms, and Training Pipelines](https://llm-visualization-minimind.vercel.app/)
 
 Thanks also to the following papers and projects:
 
@@ -1972,7 +1971,6 @@ Thanks also to the following papers and projects:
 - [https://github.com/AI-Study-Han/Zero-Chatgpt](https://github.com/AI-Study-Han/Zero-Chatgpt)
 - [https://github.com/xusenlinzy/api-for-open-llm](https://github.com/xusenlinzy/api-for-open-llm)
 - [https://github.com/HqWu-HITCS/Awesome-Chinese-LLM](https://github.com/HqWu-HITCS/Awesome-Chinese-LLM)
-
 
 ## 🫶Supporters
 
@@ -2011,7 +2009,6 @@ This model has served as a stepping stone for several gratifying research outcom
 - RetryTrigger: Intelligent Inference Duplication for Enhancing LLM Resilience to Hardware Transient Faults [[FITEE 2026](https://ieeexplore.ieee.org/abstract/document/11479682)]
 
 - In progress...
-
 
 # 🎓 Citation
 
