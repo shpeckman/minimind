@@ -71,7 +71,8 @@ Ports the current model and pipeline as it is, checked against PyTorch runs of t
   - [x] tokenizer and chat template on fixed conversations
 - [x] Run the released `minimind-3` weights (dense, MoE, LoRA) and compare greedy output with PyTorch: same tokens (`bench/released.cr`).
 - [x] Benchmark on the 4070: training steps 5–15% slower than PyTorch, decoding 165 against 257 tokens/s (torch-cr costs ~4 µs more per operation).
-- [ ] Faster decoding: CUDA graphs or fewer operations per token.
+- [x] Profile decoding: same ~780 operations per token as PyTorch, same time inside them, ~2 µs more per call in torch-cr; both stacks wait on launches.
+- [x] CUDA graph decoding (`generate(cuda_graph: true)`): 605 tokens/s for the 64M model, 274 for MoE, on the 4070.
 - [ ] Later in the port: distillation, DPO, GRPO/CISPO (with the section 7 fix), Muon from mini-agi-cr.
 
 ## 3. Tokenizer
