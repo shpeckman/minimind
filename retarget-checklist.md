@@ -24,17 +24,22 @@ Retargets MiniMind from Chinese chat to English, code, SemIf/Jev decisions and P
 
 ## 1. English cleanup
 
-- [ ] Translate the text the model sees:
-  - [ ] `SYSTEM_PROMPTS` and other strings in `dataset/lm_dataset.py`
-  - [ ] prompts in `eval_llm.py`, `scripts/eval_toolcall.py`, `trainer/train_agent.py`, `trainer/rollout_engine.py`
-- [ ] Translate the interface text: `scripts/web_demo.py`, `scripts/chat_api.py`, `scripts/serve_openai_api.py`.
-- [ ] Translate help texts, log messages and errors in every trainer, `trainer/trainer_utils.py` and `trainer/train_tokenizer.py`.
-- [ ] Translate comments in the same pass.
-- [ ] Rewrite `dataset/dataset.md` in English.
-- [ ] Verify:
-  - [ ] a script finds no CJK characters left in `*.py`
-  - [ ] `python -m py_compile` passes on every file
-  - [ ] a short `train_pretrain.py` and `train_full_sft.py` run on dummy data works
+- [x] Translate the text the model sees:
+  - [x] `SYSTEM_PROMPTS` and other strings in `dataset/lm_dataset.py`
+  - [x] prompts in `eval_llm.py`, `scripts/eval_toolcall.py`, `trainer/train_agent.py`, `trainer/rollout_engine.py`
+- [x] Translate the interface text: `scripts/web_demo.py`, `scripts/chat_api.py`, `scripts/serve_openai_api.py`. The web demo's language switch is gone.
+- [x] Translate help texts, log messages and errors in every trainer, `trainer/trainer_utils.py` and `trainer/train_tokenizer.py`.
+- [x] Translate comments in the same pass.
+- [x] Rewrite `dataset/dataset.md` in English.
+- [x] Tool test data: translation pairs now go from English to French, Spanish and German.
+- [x] Tokenizer compression test: the Chinese sample is now a code sample.
+- [x] Verify:
+  - [x] a script finds no CJK characters left in `*.py`
+  - [x] `python -m py_compile` passes on every file
+  - [x] a short `train_pretrain.py` and `train_full_sft.py` run on dummy data works
+- [ ] `README_en.md`: its Chinese is upstream's sample outputs and data examples. Rewrite it once the new models exist.
+- [ ] `dataset/agent_rl.jsonl` (downloaded data) still has Chinese prompts and `gt` values; the new SFT/RL data replaces it.
+- [ ] Upstream quirk: `init_model` loads `--from_weight` from `../out` and ignores `--save_dir`.
 
 ## 2. Crystal port (torch-cr)
 
