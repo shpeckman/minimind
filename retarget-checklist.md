@@ -57,20 +57,21 @@ Ports the current model and pipeline as it is, checked against PyTorch runs of t
 - [x] Weights: load the native `.pth` files and the transformers safetensors export; save both.
 - [x] Tokenizer: `Torch::BPE` from `tokenizer.json`, plus a Crystal rendering of the chat template (system, user, assistant, `<think>`, tools, `<tool_call>`, `<tool_response>`), checked against `apply_chat_template` output.
 - [x] Generation: temperature, top-k, top-p, repetition penalty, stop tokens, thinking on/off, streaming.
-- [ ] Training:
-  - [ ] JSONL readers for the pretrain and SFT formats, with the SFT loss mask on assistant turns only
-  - [ ] AdamW, cosine schedule with warmup, gradient accumulation and clipping
-  - [ ] bf16 autocast
-  - [ ] checkpoints with resume
-- [ ] LoRA, selected by module name (shared with section 6).
+- [x] Training:
+  - [x] JSONL readers for the pretrain and SFT formats, with the SFT loss mask on assistant turns only
+  - [x] AdamW, cosine schedule with warmup, gradient accumulation and clipping
+  - [x] bf16 autocast
+  - [x] checkpoints with resume (stopping only at optimizer steps: the Python trainers lose the accumulated gradient when a save falls mid-accumulation)
+- [x] LoRA, selected by module name (shared with section 6), in `model_lora.py`'s file format, with merging.
 - [ ] Fixtures against PyTorch:
   - [x] logits of a fixed batch, dense and MoE
   - [x] cached and uncached decoding give the same tokens
-  - [ ] loss and gradients of one pretrain and one SFT step
-  - [ ] LoRA forward and gradients
+  - [x] datasets, and losses, rates and weights after 8 training steps (dense and MoE)
+  - [x] LoRA forward, gradients and merging
   - [x] tokenizer and chat template on fixed conversations
-- [ ] Run the released `minimind-3` weights and compare greedy output with `eval_llm.py`.
-- [ ] Benchmark on the 4070: decode tokens/s and training step time against PyTorch.
+- [x] Run the released `minimind-3` weights (dense, MoE, LoRA) and compare greedy output with PyTorch: same tokens (`bench/released.cr`).
+- [x] Benchmark on the 4070: training steps 5–15% slower than PyTorch, decoding 165 against 257 tokens/s (torch-cr costs ~4 µs more per operation).
+- [ ] Faster decoding: CUDA graphs or fewer operations per token.
 - [ ] Later in the port: distillation, DPO, GRPO/CISPO (with the section 7 fix), Muon from mini-agi-cr.
 
 ## 3. Tokenizer
