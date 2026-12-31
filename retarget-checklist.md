@@ -70,9 +70,13 @@ Ports the current model and pipeline as it is, checked against PyTorch runs of t
   - [x] LoRA forward, gradients and merging
   - [x] tokenizer and chat template on fixed conversations
 - [x] Run the released `minimind-3` weights (dense, MoE, LoRA) and compare greedy output with PyTorch: same tokens (`bench/released.cr`).
-- [x] Benchmark on the 4070: training steps 5–15% slower than PyTorch, decoding 165 against 257 tokens/s (torch-cr costs ~4 µs more per operation).
+- [x] Benchmark on the 4070: training steps 5–15% slower than PyTorch, eager decoding 165 against 257 tokens/s (torch-cr costs ~2–4 µs more per operation).
 - [x] Profile decoding: same ~780 operations per token as PyTorch, same time inside them, ~2 µs more per call in torch-cr; both stacks wait on launches.
-- [x] CUDA graph decoding (`generate(cuda_graph: true)`): 605 tokens/s for the 64M model, 274 for MoE, on the 4070.
+- [x] CUDA graph decoding (`generate(cuda_graph: true)`): 605 tokens/s for the 64M model at batch 1 on the 4070.
+- [x] MoE in the graph without CPU syncs: gathers the chosen experts' weights when token-expert pairs are fewer than experts, else runs every expert: 437 tokens/s at batch 1 (274 running every expert).
+- [x] Batched graph decoding: the model reuses its last graph for calls of the same batch size, capacity (rounded up to 128), weights and autocast state; `Tokenizer#pad` left-pads prompts. Graph throughput: 64M 660 / 4,655 / 14,669 / 22,117 new tokens/s at batch 1 / 8 / 32 / 64, MoE 472 / 2,138 / 7,406 / 11,995 (`bench/batched.cr`).
+- [ ] Try bfloat16 weights instead of autocast for decoding: autocast converts the float32 weights on every step.
+- [ ] Batched scoring for SemIf: option log-probabilities for many rows at once, on the batched graph path.
 - [ ] Later in the port: distillation, DPO, GRPO/CISPO (with the section 7 fix), Muon from mini-agi-cr.
 
 ## 3. Tokenizer
