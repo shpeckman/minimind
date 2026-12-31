@@ -121,7 +121,7 @@ if __name__ == "__main__":
         wandb.init(project=args.wandb_project, name=wandb_run_name, id=wandb_id, resume=resume)
     
     # ========== 5. Define model, apply LoRA, freeze non-LoRA parameters ==========
-    model, tokenizer = init_model(lm_config, args.from_weight, device=args.device)
+    model, tokenizer = init_model(lm_config, args.from_weight, save_dir=args.save_dir, device=args.device)
     apply_lora(model, rank=args.lora_rank, lora_alpha=args.lora_alpha)
     
     # Count parameters

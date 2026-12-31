@@ -130,7 +130,7 @@ if __name__ == "__main__":
         wandb.init(project=args.wandb_project, name=wandb_run_name, id=wandb_id, resume=resume)
     
     # ========== 5. Define model, data, and optimizer ==========
-    model, tokenizer = init_model(lm_config, args.from_weight, tokenizer_path=args.tokenizer_path, device=args.device)
+    model, tokenizer = init_model(lm_config, args.from_weight, tokenizer_path=args.tokenizer_path, save_dir=args.save_dir, device=args.device)
     if len(tokenizer) != args.vocab_size:
         raise SystemExit(f"--vocab_size {args.vocab_size} does not match the tokenizer's {len(tokenizer)} tokens")
     if args.data_format == "packed":
