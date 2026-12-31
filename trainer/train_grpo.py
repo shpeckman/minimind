@@ -259,9 +259,9 @@ if __name__ == "__main__":
     # ========== 5. Initialize model and data ==========
     base_weight = args.from_weight
     # Policy model
-    model, tokenizer = init_model(lm_config, base_weight, device=args.device)
+    model, tokenizer = init_model(lm_config, base_weight, save_dir=args.save_dir, device=args.device)
     # Reference model
-    ref_model, _ = init_model(lm_config, base_weight, device=args.device)
+    ref_model, _ = init_model(lm_config, base_weight, save_dir=args.save_dir, device=args.device)
     ref_model = ref_model.eval().requires_grad_(False)
     # Reward model
     reward_model = LMForRewardModel(args.reward_model_path, device=args.device, dtype=torch.float16)
