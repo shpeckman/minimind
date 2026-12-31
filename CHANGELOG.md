@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file.
 
+## [0.1.0] - 2026-12-31
+
+### Added
+
+- add the vocabulary study and choose 16k tokens
+
 ## [0.0.1] - 2026-12-31
 
 The first release of this fork of [jingyaogong/minimind](https://github.com/jingyaogong/minimind), retargeted to English, code, SemIf/Jev decisions and PAW programs. Changes up to upstream commit `6c774d8` are upstream's.

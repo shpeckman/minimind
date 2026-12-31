@@ -7,13 +7,7 @@ Retargets MiniMind from Chinese chat to English, code, SemIf/Jev decisions and P
 - [x] Keep the models small: 768 hidden × 8 layers, about 64–72M parameters.
 - [x] English cleanup comes first, the Crystal port right after it.
 - [x] Work on branches in this checkout.
-- [ ] Vocab size:
-
-  | Vocab | Params | Trade-off                                                        |
-  |-------|--------|------------------------------------------------------------------|
-  | 8192  | ~65M   | same size as today; about 10–15% more tokens per text (estimate) |
-  | 12288 | ~68M   | middle                                                           |
-  | 16384 | ~72M   | best compression, +12% params                                    |
+- [x] Vocab size: **16384** (~72M parameters), from the vocabulary study (`scripts/vocab_study.py`, report 08 in minimind-cr): at equal compute 16k beats 8k on held-out English prose and ties on UncheatableEval; 8k's lead on code shrinks steadily over training and is projected to reverse at the full budget; 16k packs ~11% more text per token than 8k.
 
 - [ ] Teacher for SemIf/PAW data: local gemma-4-12b or MiniCPM5-2B, or the Claude API.
 - [X] Chinese: drop it entirely
@@ -81,21 +75,22 @@ Ports the current model and pipeline as it is, checked against PyTorch runs of t
 
 ## 3. Tokenizer
 
-- [ ] Train on a mix: about 40% English web text, 40% code, 10% Crystal sources, 10% chat and JSON.
-- [ ] Split numbers into single digits.
-- [ ] Keep the Qwen special tokens in their current order, so the chat template, SemIf and PAW keep working.
-- [ ] Put the FIM tokens in the buffer slots: `<|fim_prefix|>`, `<|fim_middle|>`, `<|fim_suffix|>`, `<|fim_pad|>`, `<|file_sep|>`.
-- [ ] Measure bytes per token on English, Python and Crystal against the old tokenizer.
+- [x] Train on a mix (`scripts/prepare_corpus.py`): by bytes 58% English (FineWeb-Edu, Cosmopedia), 30% code (github-code-clean, half Python), 6% Crystal, 5% chat (SmolTalk). The Stack is gated; github-code-clean replaces it.
+- [x] Split numbers into single digits (Qwen2's pre-tokenizer, which torch-cr's BPE reads: same ids as Hugging Face on 241 held-out texts).
+- [x] Keep the Qwen special tokens in their current order, so the chat template, SemIf and PAW keep working.
+- [x] Put the FIM tokens in the buffer slots (ids 27–31): `<|fim_prefix|>`, `<|fim_middle|>`, `<|fim_suffix|>`, `<|fim_pad|>`, `<|file_sep|>`.
+- [x] Measure bytes per token against the old tokenizer: 16k gives 4.39 / 3.29 / 3.11 bytes per token on English / Python / Crystal, against 3.10 / 2.33 / 2.19.
+- [ ] Retrain the 16k tokenizer on the final pretraining corpus, or adopt the study's `data/vocab-study/tokenizers/v16384` as the model's tokenizer.
 
 ## 4. Pretraining
 
-- [ ] Replace `PretrainDataset` with a streaming dataset that packs documents into 1024-token sequences instead of padding each to 340.
+- [x] Packed pretraining: `scripts/tokenize_corpus.py` writes a flat uint16 token file, `PackedPretrainDataset` cuts it into 1024-token samples (`train_pretrain.py --data_format packed`).
 - [ ] Data: FineWeb-Edu, Cosmopedia/SmolLM, python-edu, Stack v2 subsets (Crystal, Python, Rust, Go, C, shell, JSON/YAML).
 - [ ] Repeat the Crystal corpus (about 55 MB) 3–5×.
 - [ ] Rewrite about 50% of code documents as FIM.
 - [ ] Optimizer: Muon for 2D weight matrices, AdamW for embeddings and norms (discussion #752; mini-agi-cr has a Muon fixture).
-- [ ] Budget: 2–3B tokens, about 11–25 hours on the 4070. Measure tokens/s first.
-- [ ] Short run first, checked on UncheatableEval bpb, before the full run.
+- [ ] Budget: 2–3B tokens. Measured: 53–58k tokens/s at batch 8 × 1024 (bf16, 4070), so 2–3B tokens take 10–16 hours.
+- [x] Short runs checked on UncheatableEval bpb (`scripts/eval_bpb.py`): the study's 300M-token 16k run reaches 1.306 bpb on English and code, the released Chinese-trained minimind-3 about 1.82.
 - [ ] Ablation: Muon against AdamW on the same tokens, compared on bpb.
 
 ## 5. SFT

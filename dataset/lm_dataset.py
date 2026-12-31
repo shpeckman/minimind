@@ -37,6 +37,36 @@ def post_processing_chat(prompt_content, empty_think_ratio=0.2, remove_empty_thi
             prompt_content = prompt_content.replace('<think>\n\n</think>\n\n', '')
     return prompt_content
 
+class PackedPretrainDataset(Dataset):
+    """Pretraining samples of max_length tokens cut back to back from a flat token file of
+    scripts/tokenize_corpus.py, documents running across sample boundaries; every position is trained on.
+
+    *max_tokens* above 0 keeps only the samples within that many tokens of the file's start.
+    """
+
+    def __init__(self, bin_path, max_length=1024, max_tokens=0):
+        super().__init__()
+        import numpy as np
+        with open(os.path.splitext(bin_path)[0] + ".json", "r", encoding="utf-8") as f:
+            meta = json.load(f)
+        if meta.get("dtype", "uint16") != "uint16":
+            raise ValueError(f"{bin_path}: unsupported token dtype {meta['dtype']}")
+        self.tokens = np.memmap(bin_path, dtype=np.uint16, mode="r")
+        self.max_length = max_length
+        usable = len(self.tokens) if max_tokens <= 0 else min(len(self.tokens), max_tokens)
+        self.count = usable // max_length
+        if self.count == 0:
+            raise ValueError(f"{bin_path}: fewer than {max_length} tokens")
+
+    def __len__(self):
+        return self.count
+
+    def __getitem__(self, index):
+        start = index * self.max_length
+        input_ids = torch.from_numpy(self.tokens[start:start + self.max_length].astype("int64"))
+        return input_ids, input_ids.clone()
+
+
 class PretrainDataset(Dataset):
     def __init__(self, data_path, tokenizer, max_length=512):
         super().__init__()

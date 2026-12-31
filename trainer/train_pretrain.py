@@ -15,7 +15,7 @@ from torch import optim, nn
 from torch.nn.parallel import DistributedDataParallel
 from torch.utils.data import DataLoader, DistributedSampler
 from model.model_minimind import MiniMindConfig
-from dataset.lm_dataset import PretrainDataset
+from dataset.lm_dataset import PretrainDataset, PackedPretrainDataset
 from trainer.trainer_utils import get_lr, Logger, is_main_process, lm_checkpoint, init_distributed_mode, setup_seed, init_model, SkipBatchSampler, resolve_dtype
 
 warnings.filterwarnings('ignore')
@@ -53,7 +53,8 @@ def train_epoch(epoch, loader, iters, start_step=0, wandb=None):
             current_logits_loss = current_loss - current_aux_loss
             current_lr = optimizer.param_groups[-1]['lr']
             eta_min = spend_time / max(step - start_step, 1) * (iters - step) // 60
-            Logger(f'Epoch:[{epoch + 1}/{args.epochs}]({step}/{iters}), loss: {current_loss:.4f}, logits_loss: {current_logits_loss:.4f}, aux_loss: {current_aux_loss:.4f}, lr: {current_lr:.8f}, epoch_time: {eta_min:.1f}min')
+            tokens_per_s = (step - start_step) * input_ids.numel() / max(spend_time, 1e-9)
+            Logger(f'Epoch:[{epoch + 1}/{args.epochs}]({step}/{iters}), loss: {current_loss:.4f}, logits_loss: {current_logits_loss:.4f}, aux_loss: {current_aux_loss:.4f}, lr: {current_lr:.8f}, epoch_time: {eta_min:.1f}min, tok/s: {tokens_per_s:.0f}')
             if wandb: wandb.log({"loss": current_loss, "logits_loss": current_logits_loss, "aux_loss": current_aux_loss, "learning_rate": current_lr, "epoch_time": eta_min})
 
         if (step % args.save_interval == 0 or step == iters) and is_main_process():
@@ -92,6 +93,10 @@ if __name__ == "__main__":
     parser.add_argument('--use_moe', default=0, type=int, choices=[0, 1], help="Whether to use MoE architecture (0=No, 1=Yes)")
     parser.add_argument('--seed', default=42, type=int, help="Random seed (under DDP, each rank is seed+rank, each epoch is seed+epoch)")
     parser.add_argument("--data_path", type=str, default="../dataset/pretrain_t2t_mini.jsonl", help="Pre-training data path")
+    parser.add_argument("--data_format", type=str, default="jsonl", choices=["jsonl", "packed"], help="jsonl: {\"text\"} records padded per sample; packed: a token file of scripts/tokenize_corpus.py")
+    parser.add_argument("--max_tokens", type=int, default=0, help="packed data: train on this many tokens of the file, 0 for all")
+    parser.add_argument("--vocab_size", type=int, default=6400, help="vocabulary size of the model, which must match the tokenizer")
+    parser.add_argument("--tokenizer_path", type=str, default="../model", help="folder with tokenizer.json and tokenizer_config.json")
     parser.add_argument('--from_weight', default='none', type=str, help="Which weights to train from; set to 'none' to start from scratch")
     parser.add_argument('--from_resume', default=0, type=int, choices=[0, 1], help="Whether to auto-detect & resume (0=No, 1=Yes)")
     parser.add_argument("--use_wandb", action="store_true", help="Whether to use wandb")
@@ -106,7 +111,7 @@ if __name__ == "__main__":
     
     # ========== 2. Configure directories, model parameters, and check ckp ==========
     os.makedirs(args.save_dir, exist_ok=True)
-    lm_config = MiniMindConfig(hidden_size=args.hidden_size, num_hidden_layers=args.num_hidden_layers, use_moe=bool(args.use_moe))
+    lm_config = MiniMindConfig(hidden_size=args.hidden_size, num_hidden_layers=args.num_hidden_layers, use_moe=bool(args.use_moe), vocab_size=args.vocab_size)
     ckp_data = lm_checkpoint(lm_config, weight=args.save_weight, save_dir='../checkpoints') if args.from_resume==1 else None
     
     # ========== 3. Set mixed precision ==========
@@ -125,8 +130,13 @@ if __name__ == "__main__":
         wandb.init(project=args.wandb_project, name=wandb_run_name, id=wandb_id, resume=resume)
     
     # ========== 5. Define model, data, and optimizer ==========
-    model, tokenizer = init_model(lm_config, args.from_weight, device=args.device)
-    train_ds = PretrainDataset(args.data_path, tokenizer, max_length=args.max_seq_len)
+    model, tokenizer = init_model(lm_config, args.from_weight, tokenizer_path=args.tokenizer_path, device=args.device)
+    if len(tokenizer) != args.vocab_size:
+        raise SystemExit(f"--vocab_size {args.vocab_size} does not match the tokenizer's {len(tokenizer)} tokens")
+    if args.data_format == "packed":
+        train_ds = PackedPretrainDataset(args.data_path, max_length=args.max_seq_len, max_tokens=args.max_tokens)
+    else:
+        train_ds = PretrainDataset(args.data_path, tokenizer, max_length=args.max_seq_len)
     train_sampler = DistributedSampler(train_ds) if dist.is_initialized() else None
     scaler = torch.cuda.amp.GradScaler(enabled=(args.dtype == 'float16'))
     optimizer = optim.AdamW(model.parameters(), lr=args.learning_rate)
