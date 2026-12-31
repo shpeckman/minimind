@@ -9,11 +9,11 @@ Retargets MiniMind from Chinese chat to English, code, SemIf/Jev decisions and P
 - [x] Work on branches in this checkout.
 - [ ] Vocab size:
 
-  | Vocab | Params | Trade-off |
-  |---|---|---|
-  | 8192 | ~65M | same size as today; about 10–15% more tokens per text (estimate) |
-  | 12288 | ~68M | middle |
-  | 16384 | ~72M | best compression, +12% params |
+  | Vocab | Params | Trade-off                                                        |
+  |-------|--------|------------------------------------------------------------------|
+  | 8192  | ~65M   | same size as today; about 10–15% more tokens per text (estimate) |
+  | 12288 | ~68M   | middle                                                           |
+  | 16384 | ~72M   | best compression, +12% params                                    |
 
 - [ ] Teacher for SemIf/PAW data: local gemma-4-12b or MiniCPM5-2B, or the Claude API.
 - [ ] Chinese: drop it entirely or keep the model bilingual.
