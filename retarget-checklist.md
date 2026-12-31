@@ -16,7 +16,7 @@ Retargets MiniMind from Chinese chat to English, code, SemIf/Jev decisions and P
   | 16384 | ~72M   | best compression, +12% params                                    |
 
 - [ ] Teacher for SemIf/PAW data: local gemma-4-12b or MiniCPM5-2B, or the Claude API.
-- [ ] Chinese: drop it entirely or keep the model bilingual.
+- [X] Chinese: drop it entirely
 - [ ] Deleted `README.md` (uncommitted): restore it or commit the deletion and keep `README_en.md` as the only README.
 - [ ] Crystal port repo: name (e.g. `minimind-cr`) and location (`~/.ai/`).
 - [ ] After the port: which side runs the main training runs (PyTorch scripts or the Crystal port).
